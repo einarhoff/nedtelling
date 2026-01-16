@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nedtelling</title>
+</head>
+<body style="margin:0; font-family: Arial, sans-serif; text-align:center;">
+  <div style="padding:14px 10px;">
+    <h2 style="margin:0 0 10px 0;">Vinter-OL i Milano Cortina 2026</h2>
+    <div id="countdown" style="font-size:30px; font-weight:700;"></div>
+  </div>
+
+  <script>
+    // Fredag 6. februar 2026 kl. 00:00 (lokal tid i nettleseren)
+    const targetDate = new Date("2026-02-06T00:00:00").getTime();
+
+    function pad(n){ return String(n).padStart(2, "0"); }
+
+    function tick(){
+      const el = document.getElementById("countdown");
+      const diff = targetDate - Date.now();
+
+      if (diff <= 0) { el.textContent = "Tiden er ute!"; return; }
+
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff / (1000*60*60)) % 24);
+      const minutes = Math.floor((diff / (1000*60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      el.textContent = `${days} dager ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
